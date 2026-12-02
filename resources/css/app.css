@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Jost', 'Century Gothic', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy-50: #f1f5f9;
+    --color-navy-100: #dce6ee;
+    --color-navy-500: #2b5a80;
+    --color-navy-600: #214867;
+    --color-navy-700: #1b3c56;
+    --color-navy-800: #152f43;
+
+    --color-brand-green: #397d32;
+    --color-brand-green-dark: #14361d;
+    --color-brand-green-light: #f1f7f1;
+    --color-brand-red: #b63637;
+    --color-brand-amber: #d4a054;
+}
+
+@layer base {
+    body {
+        @apply bg-white text-slate-700 antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display;
+    }
+}
+
+@layer components {
+    .dfsa-btn {
+        @apply inline-flex items-center justify-center bg-brand-green-dark px-8 py-3 text-sm font-semibold
+               tracking-wide text-white transition hover:bg-brand-green focus:outline-none
+               focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2;
+    }
+
+    .dfsa-input {
+        @apply block w-full border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 shadow-sm
+               placeholder:text-slate-400 focus:border-navy-600 focus:ring-2 focus:ring-navy-600/20
+               focus:outline-none;
+    }
+
+    .dfsa-label {
+        @apply mb-2 block text-sm font-bold text-slate-800;
+    }
+}
